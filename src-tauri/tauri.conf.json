@@ -1,0 +1,84 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "kairo-ide",
+  "version": "0.0.1",
+  "identifier": "com.kairo.ide",
+  "build": {
+    "frontendDist": "../out",
+    "devUrl": "http://localhost:3000",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build:kairo-ai && npm run verify:kairo-ai && npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Kairo IDE",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 800,
+        "minHeight": 600,
+        "resizable": true,
+        "fullscreen": false,
+        "maximized": true,
+        "decorations": false,
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: asset: http://asset.localhost https://asset.localhost; media-src 'self' asset: http://asset.localhost https://asset.localhost; font-src 'self' data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self';",
+      "devCsp": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http://localhost:3000; style-src 'self' 'unsafe-inline'; img-src 'self' data: asset: http://asset.localhost https://asset.localhost; media-src 'self' asset: http://asset.localhost https://asset.localhost; font-src 'self' data:; connect-src 'self' http://localhost:3000 ws://localhost:3000; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self';",
+      "assetProtocol": {
+        "enable": true,
+        "scope": []
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "createUpdaterArtifacts": true,
+    "resources": {
+      "../runtime/kairo-ai-host/host.mjs": "kairo-ai-host/host.mjs",
+      "../runtime/kairo-ai-host/extension-host.mjs": "kairo-ai-host/extension-host.mjs",
+      "../runtime/kairo-ai-host/vscode-shim/index.mjs": "kairo-ai-host/vscode-shim/index.mjs",
+      "../runtime/kairo-ai-host/vscode-shim/secret-storage.mjs": "kairo-ai-host/vscode-shim/secret-storage.mjs",
+      "../runtime/kairo-ai-host/kairo-tools/index.mjs": "kairo-ai-host/kairo-tools/index.mjs",
+      "../runtime/kairo-ai-host/kairo-tools/errors.mjs": "kairo-ai-host/kairo-tools/errors.mjs",
+      "../runtime/kairo-ai-host/kairo-tools/permissions.mjs": "kairo-ai-host/kairo-tools/permissions.mjs",
+      "../runtime/kairo-ai-host/kairo-tools/workspace.mjs": "kairo-ai-host/kairo-tools/workspace.mjs",
+      "../runtime/kairo-ai-host/kairo-tools/filesystem.mjs": "kairo-ai-host/kairo-tools/filesystem.mjs",
+      "../runtime/kairo-ai-host/kairo-tools/editor.mjs": "kairo-ai-host/kairo-tools/editor.mjs",
+      "../runtime/kairo-ai-host/kairo-tools/terminal.mjs": "kairo-ai-host/kairo-tools/terminal.mjs",
+      "../runtime/kairo-ai-host/runtime/dist/extension.js": "kairo-ai-host/runtime/dist/extension.js",
+      "../runtime/kairo-ai-host/runtime/dist/*.wasm": "kairo-ai-host/runtime/dist/",
+      "../runtime/kairo-ai-host/runtime/dist/i18n/": "kairo-ai-host/runtime/dist/i18n/",
+      "../runtime/kairo-ai-host/runtime/dist/workers/countTokens.js": "kairo-ai-host/runtime/dist/workers/countTokens.js",
+      "../runtime/kairo-ai-host/runtime/dist/workers/tiktoken_bg.wasm": "kairo-ai-host/runtime/dist/workers/tiktoken_bg.wasm",
+      "../runtime/kairo-ai-host/runtime/dist/bin/esbuild": "kairo-ai-host/runtime/dist/bin/esbuild",
+      "../runtime/kairo-ai-host/runtime/PROVENANCE.md": "kairo-ai-host/runtime/PROVENANCE.md",
+      "../THIRD_PARTY_NOTICES.md": "THIRD_PARTY_NOTICES.md",
+      "../THIRD_PARTY_NOTICES/": "THIRD_PARTY_NOTICES/"
+    },
+    "windows": {
+      "allowDowngrades": false
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDgxQTQwNzBBRUUzOTFCODcKUldTSEd6bnVDZ2VrZ1ZSRmNEYmlSOWlMM1B0VzZMQjlid3VuSWFBMno1a1VnQnpQZnVxK0lpc3gK",
+      "endpoints": [
+        "https://github.com/Aatharva-Gurav/kairo-ide/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}

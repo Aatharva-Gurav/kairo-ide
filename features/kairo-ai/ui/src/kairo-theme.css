@@ -1,0 +1,463 @@
+/**
+ * Kairo IDE Theme Compatibility Layer for Kairo AI Webview UI
+ * License: Apache-2.0 (see THIRD_PARTY_NOTICES.md)
+ *
+ * Maps all 102 --vscode-* CSS custom properties used inside features/kairo-ai/ui/src/
+ * for both dark (default) and light themes. Loaded strictly inside the isolated
+ * Roo iframe document so variables never leak into Kairo's host DOM.
+ *
+ * Redesign: Calm, single-screen neutral palette (--k-*) with soft elevation
+ * reserved for the composer and bottom sheets. All --vscode-* variable names
+ * are preserved unchanged.
+ */
+
+:root,
+:root[data-kairo-theme="dark"],
+:root.dark {
+	color-scheme: dark;
+
+	/* Kairo calm neutral design tokens (Dark) */
+	--k-bg: #1a1a19;
+	--k-surface: #272728;
+	--k-fill: #333334;
+	--k-text: #ededeb;
+	--k-text-2: #a3a29e;
+	--k-line: rgba(255, 255, 255, 0.08);
+	--k-primary: #f2f2f0;
+	--k-on-primary: #1a1a19;
+	--k-shadow: 0 8px 28px rgba(0, 0, 0, 0.36), 0 1px 3px rgba(0, 0, 0, 0.24);
+	--k-danger: #f87171;
+	--k-success: #4ade80;
+	--k-warning: #fbbf24;
+
+	/* Layout Shell */
+	--kairo-topbar-height: 48px;
+
+	/* Typography (system stacks; zero bundled font weight) */
+	--vscode-font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--vscode-font-size: 15px;
+	--vscode-editor-font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+	--vscode-editor-font-size: 12px;
+	--vscode-editor-line-height: 1.5;
+
+	/* Base foreground / background */
+	--vscode-foreground: var(--k-text);
+	--vscode-disabledForeground: #7e7d79;
+	--vscode-descriptionForeground: var(--k-text-2);
+	--vscode-errorForeground: var(--k-danger);
+	--vscode-focusBorder: var(--k-text-2);
+
+	/* Editor & elevated surfaces */
+	--vscode-editor-background: var(--k-surface);
+	--vscode-editor-foreground: var(--k-text);
+	--vscode-editorGroup-border: var(--k-line);
+	--vscode-editor-inactiveSelectionBackground: rgba(255, 255, 255, 0.06);
+	--vscode-editorHoverWidget-background: var(--k-surface);
+	--vscode-editorHoverWidget-border: var(--k-line);
+	--vscode-editorHoverWidget-foreground: var(--k-text);
+	--vscode-editorInlayHint-foreground: var(--k-text-2);
+	--vscode-editorWarning-background: rgba(251, 191, 36, 0.12);
+	--vscode-editorWarning-foreground: var(--k-warning);
+
+	/* Sidebar & canvas panels */
+	--vscode-sideBar-background: var(--k-bg);
+	--vscode-sideBar-foreground: var(--k-text);
+	--vscode-sideBar-border: var(--k-line);
+	--vscode-sideBarSectionHeader-background: var(--k-fill);
+	--vscode-sideBarSectionHeader-foreground: var(--k-text);
+	--vscode-sideBarSectionHeader-border: var(--k-line);
+	--vscode-panel-border: var(--k-line);
+	--vscode-titleBar-activeForeground: var(--k-text);
+	--vscode-titleBar-inactiveForeground: var(--k-text-2);
+
+	/* Buttons */
+	--vscode-button-background: var(--k-primary);
+	--vscode-button-foreground: var(--k-on-primary);
+	--vscode-button-hoverBackground: var(--k-primary);
+	--vscode-button-border: transparent;
+	--vscode-button-secondaryBackground: var(--k-fill);
+	--vscode-button-secondaryForeground: var(--k-text);
+	--vscode-button-secondaryBorder: transparent;
+
+	/* Inputs & dropdowns */
+	--vscode-input-background: var(--k-surface);
+	--vscode-input-foreground: var(--k-text);
+	--vscode-input-border: var(--k-line);
+	--vscode-dropdown-background: var(--k-surface);
+	--vscode-dropdown-foreground: var(--k-text);
+	--vscode-dropdown-border: var(--k-line);
+
+	/* Input validation */
+	--vscode-inputValidation-infoBackground: rgba(255, 255, 255, 0.06);
+	--vscode-inputValidation-infoBorder: rgba(255, 255, 255, 0.18);
+	--vscode-inputValidation-infoForeground: var(--k-text);
+	--vscode-inputValidation-warningBackground: rgba(251, 191, 36, 0.12);
+	--vscode-inputValidation-warningBorder: rgba(251, 191, 36, 0.35);
+	--vscode-inputValidation-warningForeground: var(--k-text);
+
+	/* Lists & menus */
+	--vscode-list-activeSelectionBackground: var(--k-fill);
+	--vscode-list-activeSelectionForeground: var(--k-text);
+	--vscode-list-focusBackground: var(--k-fill);
+	--vscode-list-hoverBackground: rgba(255, 255, 255, 0.06);
+	--vscode-list-hoverForeground: var(--k-text);
+	--vscode-menu-background: var(--k-surface);
+	--vscode-menu-foreground: var(--k-text);
+	--vscode-toolbar-hoverBackground: var(--k-fill);
+	--vscode-toolbar-hoverOutline: transparent;
+
+	/* Badges, banners, notifications, widgets */
+	--vscode-badge-background: var(--k-fill);
+	--vscode-badge-foreground: var(--k-text);
+	--vscode-banner-background: var(--k-fill);
+	--vscode-banner-foreground: var(--k-text);
+	--vscode-notifications-background: var(--k-surface);
+	--vscode-notifications-border: var(--k-line);
+	--vscode-notifications-foreground: var(--k-text);
+	--vscode-widget-border: var(--k-line);
+	--vscode-widget-shadow: rgba(0, 0, 0, 0.36);
+
+	/* Links & text formatting */
+	--vscode-textLink-foreground: var(--k-text);
+	--vscode-textLink-activeForeground: var(--k-primary);
+	--vscode-textCodeBlock-background: rgba(0, 0, 0, 0.28);
+	--vscode-textPreformat-background: var(--k-fill);
+	--vscode-textPreformat-foreground: var(--k-text);
+	--vscode-symbolIcon-stringForeground: #d19a66;
+
+	/* Diff & testing */
+	--vscode-diffEditor-insertedTextBackground: rgba(74, 222, 128, 0.14);
+	--vscode-diffEditor-removedTextBackground: rgba(248, 113, 113, 0.16);
+	--vscode-testing-iconPassed: var(--k-success);
+	--vscode-testing-iconFailed: var(--k-danger);
+
+	/* Charts */
+	--vscode-charts-blue: #93c5fd;
+	--vscode-charts-green: var(--k-success);
+	--vscode-charts-orange: #fbbf24;
+	--vscode-charts-red: var(--k-danger);
+	--vscode-charts-yellow: #fde047;
+
+	/* Scrollbar */
+	--vscode-scrollbarSlider-background: rgba(255, 255, 255, 0.14);
+	--vscode-scrollbarSlider-hoverBackground: rgba(255, 255, 255, 0.24);
+	--vscode-scrollbarSlider-activeBackground: rgba(255, 255, 255, 0.32);
+
+	/* Terminal */
+	--vscode-terminal-background: #141413;
+	--vscode-terminal-foreground: var(--k-text);
+	--vscode-terminal-ansiBlack: #000000;
+	--vscode-terminal-ansiBlue: #60a5fa;
+	--vscode-terminal-ansiCyan: #22d3ee;
+	--vscode-terminal-ansiGreen: #4ade80;
+	--vscode-terminal-ansiMagenta: #c084fc;
+	--vscode-terminal-ansiRed: #f87171;
+	--vscode-terminal-ansiWhite: #ededeb;
+	--vscode-terminal-ansiYellow: #fbbf24;
+	--vscode-terminal-ansiBrightBlack: #7e7d79;
+	--vscode-terminal-ansiBrightBlue: #93c5fd;
+	--vscode-terminal-ansiBrightCyan: #67e8f9;
+	--vscode-terminal-ansiBrightGreen: #86efac;
+	--vscode-terminal-ansiBrightMagenta: #d8b4fe;
+	--vscode-terminal-ansiBrightRed: #fca5a5;
+	--vscode-terminal-ansiBrightWhite: #f2f2f0;
+	--vscode-terminal-ansiBrightYellow: #fde047;
+
+	/* Semantic shadcn/Tailwind tokens used by Roo's index.css */
+	--background: var(--k-bg);
+	--foreground: var(--k-text);
+	--card: var(--k-surface);
+	--card-foreground: var(--k-text);
+	--popover: var(--k-surface);
+	--popover-foreground: var(--k-text);
+	--primary: var(--k-primary);
+	--primary-foreground: var(--k-on-primary);
+	--secondary: var(--k-fill);
+	--secondary-foreground: var(--k-text);
+	--muted: var(--k-fill);
+	--muted-foreground: var(--k-text-2);
+	--accent: var(--k-fill);
+	--accent-foreground: var(--k-text);
+	--destructive: var(--k-danger);
+	--destructive-foreground: #1a1a19;
+	--success: var(--k-success);
+	--warning: var(--k-warning);
+	--error: var(--k-danger);
+	--border: var(--k-line);
+	--input: var(--k-line);
+	--ring: var(--k-text-2);
+	--radius: 0.75rem;
+}
+
+:root[data-kairo-theme="light"],
+:root.light {
+	color-scheme: light;
+
+	/* Kairo calm neutral design tokens (Light) */
+	--k-bg: #f8f8f7;
+	--k-surface: #ffffff;
+	--k-fill: #efefed;
+	--k-text: #34322d;
+	--k-text-2: #6f6d69;
+	--k-line: rgba(0, 0, 0, 0.08);
+	--k-primary: #1a1a19;
+	--k-on-primary: #ffffff;
+	--k-shadow: 0 6px 24px rgba(26, 26, 25, 0.08), 0 1px 3px rgba(26, 26, 25, 0.05);
+	--k-danger: #b91c1c;
+	--k-success: #15803d;
+	--k-warning: #b45309;
+
+	/* Base foreground / background */
+	--vscode-foreground: var(--k-text);
+	--vscode-disabledForeground: #8f8c86;
+	--vscode-descriptionForeground: var(--k-text-2);
+	--vscode-errorForeground: var(--k-danger);
+	--vscode-focusBorder: var(--k-primary);
+
+	/* Editor & elevated surfaces */
+	--vscode-editor-background: var(--k-surface);
+	--vscode-editor-foreground: var(--k-text);
+	--vscode-editorGroup-border: var(--k-line);
+	--vscode-editor-inactiveSelectionBackground: rgba(0, 0, 0, 0.04);
+	--vscode-editorHoverWidget-background: var(--k-surface);
+	--vscode-editorHoverWidget-border: var(--k-line);
+	--vscode-editorHoverWidget-foreground: var(--k-text);
+	--vscode-editorInlayHint-foreground: var(--k-text-2);
+	--vscode-editorWarning-background: rgba(180, 83, 9, 0.09);
+	--vscode-editorWarning-foreground: var(--k-warning);
+
+	/* Sidebar & canvas panels */
+	--vscode-sideBar-background: var(--k-bg);
+	--vscode-sideBar-foreground: var(--k-text);
+	--vscode-sideBar-border: var(--k-line);
+	--vscode-sideBarSectionHeader-background: var(--k-fill);
+	--vscode-sideBarSectionHeader-foreground: var(--k-text);
+	--vscode-sideBarSectionHeader-border: var(--k-line);
+	--vscode-panel-border: var(--k-line);
+	--vscode-titleBar-activeForeground: var(--k-text);
+	--vscode-titleBar-inactiveForeground: var(--k-text-2);
+
+	/* Buttons */
+	--vscode-button-background: var(--k-primary);
+	--vscode-button-foreground: var(--k-on-primary);
+	--vscode-button-hoverBackground: var(--k-primary);
+	--vscode-button-border: transparent;
+	--vscode-button-secondaryBackground: var(--k-fill);
+	--vscode-button-secondaryForeground: var(--k-text);
+	--vscode-button-secondaryBorder: transparent;
+
+	/* Inputs & dropdowns */
+	--vscode-input-background: var(--k-surface);
+	--vscode-input-foreground: var(--k-text);
+	--vscode-input-border: var(--k-line);
+	--vscode-dropdown-background: var(--k-surface);
+	--vscode-dropdown-foreground: var(--k-text);
+	--vscode-dropdown-border: var(--k-line);
+
+	/* Input validation */
+	--vscode-inputValidation-infoBackground: rgba(0, 0, 0, 0.04);
+	--vscode-inputValidation-infoBorder: rgba(0, 0, 0, 0.16);
+	--vscode-inputValidation-infoForeground: var(--k-text);
+	--vscode-inputValidation-warningBackground: rgba(180, 83, 9, 0.08);
+	--vscode-inputValidation-warningBorder: rgba(180, 83, 9, 0.35);
+	--vscode-inputValidation-warningForeground: var(--k-text);
+
+	/* Lists & menus */
+	--vscode-list-activeSelectionBackground: var(--k-fill);
+	--vscode-list-activeSelectionForeground: var(--k-text);
+	--vscode-list-focusBackground: var(--k-fill);
+	--vscode-list-hoverBackground: rgba(0, 0, 0, 0.04);
+	--vscode-list-hoverForeground: var(--k-text);
+	--vscode-menu-background: var(--k-surface);
+	--vscode-menu-foreground: var(--k-text);
+	--vscode-toolbar-hoverBackground: var(--k-fill);
+	--vscode-toolbar-hoverOutline: transparent;
+
+	/* Badges, banners, notifications, widgets */
+	--vscode-badge-background: var(--k-fill);
+	--vscode-badge-foreground: var(--k-text);
+	--vscode-banner-background: var(--k-primary);
+	--vscode-banner-foreground: var(--k-on-primary);
+	--vscode-notifications-background: var(--k-surface);
+	--vscode-notifications-border: var(--k-line);
+	--vscode-notifications-foreground: var(--k-text);
+	--vscode-widget-border: var(--k-line);
+	--vscode-widget-shadow: rgba(26, 26, 25, 0.1);
+
+	/* Links & text formatting */
+	--vscode-textLink-foreground: var(--k-primary);
+	--vscode-textLink-activeForeground: var(--k-text);
+	--vscode-textCodeBlock-background: rgba(0, 0, 0, 0.04);
+	--vscode-textPreformat-background: var(--k-fill);
+	--vscode-textPreformat-foreground: var(--k-text);
+	--vscode-symbolIcon-stringForeground: #9a3412;
+
+	/* Diff & testing */
+	--vscode-diffEditor-insertedTextBackground: rgba(21, 128, 61, 0.14);
+	--vscode-diffEditor-removedTextBackground: rgba(185, 28, 28, 0.12);
+	--vscode-testing-iconPassed: var(--k-success);
+	--vscode-testing-iconFailed: var(--k-danger);
+
+	/* Charts */
+	--vscode-charts-blue: #1d4ed8;
+	--vscode-charts-green: var(--k-success);
+	--vscode-charts-orange: #b45309;
+	--vscode-charts-red: var(--k-danger);
+	--vscode-charts-yellow: #a16207;
+
+	/* Scrollbar */
+	--vscode-scrollbarSlider-background: rgba(0, 0, 0, 0.16);
+	--vscode-scrollbarSlider-hoverBackground: rgba(0, 0, 0, 0.28);
+	--vscode-scrollbarSlider-activeBackground: rgba(0, 0, 0, 0.38);
+
+	/* Terminal */
+	--vscode-terminal-background: #efefed;
+	--vscode-terminal-foreground: var(--k-text);
+	--vscode-terminal-ansiBlack: #000000;
+	--vscode-terminal-ansiBlue: #1d4ed8;
+	--vscode-terminal-ansiCyan: #0e7490;
+	--vscode-terminal-ansiGreen: #15803d;
+	--vscode-terminal-ansiMagenta: #7e22ce;
+	--vscode-terminal-ansiRed: #b91c1c;
+	--vscode-terminal-ansiWhite: #52525b;
+	--vscode-terminal-ansiYellow: #a16207;
+	--vscode-terminal-ansiBrightBlack: #6f6d69;
+	--vscode-terminal-ansiBrightBlue: #2563eb;
+	--vscode-terminal-ansiBrightCyan: #0891b2;
+	--vscode-terminal-ansiBrightGreen: #16a34a;
+	--vscode-terminal-ansiBrightMagenta: #9333ea;
+	--vscode-terminal-ansiBrightRed: #dc2626;
+	--vscode-terminal-ansiBrightWhite: #6f6d69;
+	--vscode-terminal-ansiBrightYellow: #ca8a04;
+
+	/* Light semantic overrides */
+	--background: var(--k-bg);
+	--foreground: var(--k-text);
+	--card: var(--k-surface);
+	--card-foreground: var(--k-text);
+	--popover: var(--k-surface);
+	--popover-foreground: var(--k-text);
+	--primary: var(--k-primary);
+	--primary-foreground: var(--k-on-primary);
+	--secondary: var(--k-fill);
+	--secondary-foreground: var(--k-text);
+	--muted: var(--k-fill);
+	--muted-foreground: var(--k-text-2);
+	--accent: var(--k-fill);
+	--accent-foreground: var(--k-text);
+	--destructive: var(--k-danger);
+	--destructive-foreground: #ffffff;
+	--success: var(--k-success);
+	--warning: var(--k-warning);
+	--error: var(--k-danger);
+	--border: var(--k-line);
+	--input: var(--k-line);
+	--ring: var(--k-primary);
+}
+
+html,
+body,
+#root {
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	background-color: var(--k-bg);
+	color: var(--k-text);
+	font-family: var(--vscode-font-family);
+	font-size: var(--vscode-font-size);
+	overflow: hidden;
+}
+
+/* Soft elevation reserved exclusively for composer cards and bottom sheets */
+.k-composer-card {
+	box-shadow: var(--k-shadow);
+}
+
+.k-sheet {
+	box-shadow: var(--k-shadow);
+}
+
+@keyframes k-sheet-in {
+	from {
+		transform: translateY(100%);
+	}
+	to {
+		transform: none;
+	}
+}
+
+@keyframes k-overlay-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.k-sheet {
+		animation: k-sheet-in 0.26s cubic-bezier(0.32, 0.72, 0, 1);
+	}
+	.k-sheet-overlay {
+		animation: k-overlay-in 0.2s ease-out;
+	}
+}
+
+/* Offset Roo's fixed-position view containers cleanly below NavBar on chat tab */
+.kairo-view-host[data-has-topbar="true"] > .fixed {
+	top: var(--kairo-topbar-height, 48px);
+}
+
+/* Restyle @vscode/webview-ui-toolkit & vscrui controls to match Kairo tokens */
+vscode-text-field,
+vscode-text-area,
+vscode-dropdown {
+	--corner-radius: 12;
+	--border-width: 1;
+	--dropdown-border: var(--k-line);
+	--input-background: var(--k-surface);
+	--input-foreground: var(--k-text);
+	--input-min-width: 0px;
+}
+
+vscode-button {
+	--corner-radius: 12;
+}
+
+vscode-checkbox {
+	--corner-radius: 6;
+}
+
+vscode-badge {
+	--badge-background: var(--k-fill);
+	--badge-foreground: var(--k-text);
+	border-radius: 8px;
+}
+
+vscode-divider {
+	--divider-background: var(--k-line);
+}
+
+.vscrui-checkbox {
+	color: var(--k-text);
+}
+
+.vscrui-checkbox__listbox {
+	background-color: var(--k-surface);
+	border-color: var(--k-line);
+	border-radius: 12px;
+}
+
+/* Respect user motion preferences inside the isolated Roo iframe */
+@media (prefers-reduced-motion: reduce) {
+	.k-sheet,
+	.k-sheet-overlay,
+	.kairo-topbar,
+	.kairo-topbar *,
+	.kairo-view-host {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}

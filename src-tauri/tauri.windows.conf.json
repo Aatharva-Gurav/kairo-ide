@@ -1,0 +1,7 @@
+{
+  "bundle": {
+    "resources": {
+      "../runtime/kairo-ai-host/runtime/bin/rg.exe": "kairo-ai-host/runtime/bin/rg.exe"
+    }
+  }
+}
